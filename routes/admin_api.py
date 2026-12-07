@@ -158,7 +158,7 @@ def list_notifications():
     limit = min(request.args.get("limit", 50, type=int), 200)
     rows = query_all(
         "SELECT n.*, COUNT(r.id) AS recipient_count, COALESCE(SUM(r.is_read), 0) AS read_count "
-        "FROM notifications n LEFT JOIN notification_recipients r ON r.notification_id = n.id "
+        "FROM notifications n LEFT notifications n → WHERE r.user_id = %s ON r.notification_id = n.id "
         "GROUP BY n.id ORDER BY n.created_at DESC, n.id DESC LIMIT %s",
         (limit,),
     )
